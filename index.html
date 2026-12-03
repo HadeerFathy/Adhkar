@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>أذكار الصباح — اطلعي مع الشمس</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap"></noscript>
 <style>
 :root{--ink:#1a2a44;--card:rgba(255,248,235,.92);--muted:#6b6473;--gold:#ffcf6b;--rose:#e9806e;--btn:#1a2a44;--btntxt:#fff4de;
@@ -57,9 +57,20 @@ h1{font-family:'Reem Kufi',sans-serif;font-size:21px;margin:0;font-weight:700}
 #done p{font-size:23px;line-height:1.9;max-width:380px;margin:0 0 22px}
 #done button{font-family:'Reem Kufi',sans-serif;font-size:18px;padding:12px 28px;border-radius:28px;border:0;background:#3a2a10;color:#ffe9b8;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#1d2147 0%,#6b4a6e 55%,#e9806e 100%);animation:spOut .7s ease 2s forwards}
+#splash .s{position:absolute;left:50%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0%,#ffd36b 45%,rgba(255,180,90,0) 72%);bottom:-100px;animation:spUp 1.8s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .g{margin-top:34vh;text-align:center;position:relative}
+#splash .n{font-family:'Reem Kufi',sans-serif;font-size:46px;color:#fff4de;opacity:0;animation:spIn .9s ease .5s forwards;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+#splash .t{font-size:21px;color:#fff4de;opacity:0;margin-top:6px;animation:spIn .9s ease 1s forwards}
+@keyframes spUp{to{bottom:46%}}
+@keyframes spIn{to{opacity:1}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash .s{animation-duration:.01s}#splash{animation-delay:1.2s}}
+html,body,button,#card,#app{touch-action:manipulation;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 </style>
 </head>
 <body>
+<div id="splash"><div class="s"></div><div class="g"><div class="n">أذكاري</div><div class="t">ابدئي يومك بنور وسكينة</div></div></div>
 <div id="sky"></div><div id="stars"></div><div id="sun"></div>
 <svg id="hills" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 60 Q60 20 130 52 T260 46 T400 50 V100 H0Z" fill="#2b2250" opacity=".55"/><path d="M0 78 Q90 44 180 72 T400 66 V100 H0Z" fill="#171a3c"/></svg>
 <div id="app">
@@ -164,7 +175,9 @@ function setMode(m){mode=m;D=m==='m'?M:E;i=0;c=D.map(()=>0);
  show()}
 $('nd').onclick=()=>{markDone(mode);updNudge()};
 $('bm').onclick=()=>setMode('m');$('be').onclick=()=>setMode('e');
+document.addEventListener("gesturestart",e=>e.preventDefault());
 setMode(new Date().getHours()>=15?'e':'m');
+$("splash").onclick=()=>{$("splash").style.display="none"};
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
