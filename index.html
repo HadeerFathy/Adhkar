@@ -15,12 +15,13 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap"></noscript>
 <style>
 :root{--ink:#1a2a44;--card:rgba(255,248,235,.92);--muted:#6b6473;--gold:#ffcf6b;--rose:#e9806e;--btn:#1a2a44;--btntxt:#fff4de;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f4ead6;--card:rgba(24,28,58,.88);--muted:#b9b2c6;--btn:#ffcf6b;--btntxt:#1a2a44}}
 :root[data-theme="dark"]{--ink:#f4ead6;--card:rgba(24,28,58,.88);--muted:#b9b2c6;--btn:#ffcf6b;--btntxt:#1a2a44}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{font-family:'Amiri','Traditional Arabic',serif;color:var(--ink);background:#1d2147;overflow:hidden;user-select:none}
+html{background:linear-gradient(#1d2147,#e9806e);min-height:-webkit-fill-available}
+body{font-family:'Amiri','Traditional Arabic',serif;color:var(--ink);background:transparent;overflow:hidden;user-select:none}
 #sky{position:fixed;top:0;right:0;bottom:0;left:0;background:linear-gradient(#1d2147,#3a2f66);transition:background .8s}
 #stars{position:fixed;inset:0 0 40% 0;transition:opacity .8s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 10%,#fff,transparent),radial-gradient(2px 2px at 40% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 25% 52%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 58%,#fff,transparent),radial-gradient(2px 2px at 5% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 93% 8%,#fff,transparent)}
 #mode{display:flex;gap:8px;margin-top:10px}
@@ -137,6 +138,7 @@ function paint(){
  const q=mode==='m'?p:1-p;const top=q<.5?mix(sky[0],[90,100,170],q*2):mix([90,100,170],[120,190,235],(q-.5)*2);
  const bot=q<.5?mix(sky[0],sky[1],q*2):mix(sky[1],sky[2],(q-.5)*2);
  $('sky').style.background=`linear-gradient(rgb(${top}),rgb(${bot}))`;
+ document.documentElement.style.background=`linear-gradient(rgb(${top}),rgb(${bot}))`;
  $('sun').style.bottom=(-90+q*(window.innerHeight*.5))+'px';
  $('stars').style.opacity=Math.max(0,1-q*2.2);
 }
